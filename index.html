@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QOYA Restaurant & Lounge</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+img{
+width:100%;
+display:block;
+}
+
+.container{
+width:90%;
+max-width:1450px;
+margin:auto;
+}
+
+section{
+padding:100px 0;
+position:relative;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+background:
+linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,.9)),
+url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1800&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+overflow:hidden;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background:#00d9ff;
+filter:blur(220px);
+opacity:.13;
+top:-200px;
+right:-100px;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#7c3cff;
+filter:blur(220px);
+opacity:.12;
+bottom:-200px;
+left:-100px;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+text-align:center;
+}
+
+.hero small{
+letter-spacing:5px;
+text-transform:uppercase;
+color:#00d9ff;
+font-size:13px;
+display:inline-block;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:clamp(80px,15vw,220px);
+line-height:.9;
+letter-spacing:-8px;
+text-transform:uppercase;
+text-shadow:
+0 0 15px rgba(0,217,255,.5),
+0 0 35px rgba(124,60,255,.35);
+}
+
+.hero p{
+max-width:700px;
+margin:30px auto;
+font-size:20px;
+line-height:1.8;
+color:rgba(255,255,255,.72);
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:40px;
+}
+
+.btn{
+padding:18px 34px;
+border-radius:100px;
+font-weight:bold;
+transition:.35s;
+font-size:15px;
+position:relative;
+overflow:hidden;
+}
+
+.btn-neon{
+background:#00d9ff;
+color:black;
+box-shadow:
+0 0 15px rgba(0,217,255,.7),
+0 0 45px rgba(0,217,255,.35);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.btn-neon:hover{
+transform:translateY(-5px);
+}
+
+.btn-outline{
+border:1px solid rgba(255,255,255,.2);
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(10px);
+}
+
+.btn-outline:hover{
+background:#7c3cff;
+}
+
+/* TITLES */
+.section-head{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:30px;
+margin-bottom:70px;
+align-items:end;
+}
+
+.section-head span{
+text-transform:uppercase;
+letter-spacing:5px;
+font-size:13px;
+color:#00d9ff;
+}
+
+.section-head h2{
+font-size:clamp(40px,6vw,85px);
+text-transform:uppercase;
+line-height:.95;
+margin-top:15px;
+text-shadow:0 0 20px rgba(124,60,255,.18);
+}
+
+.section-head p{
+max-width:450px;
+color:rgba(255,255,255,.65);
+line-height:1.9;
+}
+
+/* EVENTS */
+.events{
+overflow:hidden;
+}
+
+.event-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.event-card{
+background:#0d0d0d;
+border-radius:35px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+transition:.45s;
+position:relative;
+}
+
+.event-card:hover{
+transform:translateY(-10px);
+box-shadow:0 25px 60px rgba(0,0,0,.55);
+border-color:#00d9ff;
+}
+
+.event-image{
+height:420px;
+overflow:hidden;
+position:relative;
+}
+
+.event-image img{
+height:100%;
+object-fit:cover;
+transition:.7s;
+}
+
+.event-card:hover img{
+transform:scale(1.1);
+}
+
+.event-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top, rgba(0,0,0,.95), transparent);
+}
+
+.event-content{
+padding:30px;
+}
+
+.event-date{
+display:inline-block;
+padding:8px 16px;
+border-radius:100px;
+background:rgba(124,60,255,.15);
+color:#bb9dff;
+font-size:12px;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:18px;
+}
+
+.event-content h3{
+font-size:34px;
+margin-bottom:15px;
+}
+
+.event-content p{
+color:rgba(255,255,255,.65);
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.event-btn{
+display:inline-block;
+padding:15px 25px;
+border-radius:100px;
+background:#00d9ff;
+color:black;
+font-weight:bold;
+box-shadow:0 0 25px rgba(0,217,255,.35);
+transition:.3s;
+}
+
+.event-btn:hover{
+transform:scale(1.05);
+}
+
+/* MENU */
+.menu-section{
+background:#090909;
+border-top:1px solid rgba(255,255,255,.08);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.menu-card{
+background:#101010;
+border-radius:35px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+transition:.45s;
+}
+
+.menu-card:hover{
+transform:translateY(-10px);
+border-color:#7c3cff;
+box-shadow:0 0 40px rgba(124,60,255,.2);
+}
+
+.menu-image{
+height:340px;
+overflow:hidden;
+}
+
+.menu-image img{
+height:100%;
+object-fit:cover;
+transition:.7s;
+}
+
+.menu-card:hover img{
+transform:scale(1.12);
+filter:brightness(1.1);
+}
+
+.menu-content{
+padding:28px;
+}
+
+.menu-tag{
+display:inline-block;
+padding:8px 16px;
+border-radius:100px;
+background:rgba(0,217,255,.12);
+color:#00d9ff;
+font-size:12px;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:15px;
+}
+
+.menu-content h3{
+font-size:32px;
+margin-bottom:15px;
+}
+
+.menu-content p{
+color:rgba(255,255,255,.65);
+line-height:1.8;
+}
+
+/* RESERVATION */
+.reservation-box{
+background:linear-gradient(135deg,#00d9ff,#7c3cff);
+padding:60px;
+border-radius:45px;
+color:white;
+position:relative;
+overflow:hidden;
+box-shadow:0 25px 70px rgba(0,0,0,.5);
+}
+
+.reservation-box::before{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+background:white;
+opacity:.08;
+filter:blur(120px);
+right:-120px;
+top:-120px;
+}
+
+.reservation-box h2{
+font-size:clamp(45px,6vw,90px);
+line-height:.95;
+text-transform:uppercase;
+margin-bottom:25px;
+}
+
+.reservation-box p{
+max-width:650px;
+line-height:1.9;
+font-size:18px;
+color:rgba(255,255,255,.92);
+}
+
+.reserve-btn{
+display:inline-block;
+margin-top:35px;
+padding:20px 35px;
+border-radius:100px;
+background:black;
+font-weight:bold;
+transition:.3s;
+}
+
+.reserve-btn:hover{
+transform:scale(1.05);
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+grid-auto-rows:230px;
+gap:18px;
+}
+
+.gallery-item{
+overflow:hidden;
+border-radius:35px;
+position:relative;
+}
+
+.gallery-item img{
+height:100%;
+object-fit:cover;
+transition:.8s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.12);
+}
+
+.gallery-item::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(to top, rgba(0,0,0,.6), transparent);
+}
+
+.big{
+grid-column:span 2;
+grid-row:span 2;
+}
+
+/* LOCATION */
+.location-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.location-card{
+background:#0f0f0f;
+padding:35px;
+border-radius:35px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.location-card h3{
+font-size:32px;
+margin-bottom:20px;
+}
+
+.location-card p{
+color:rgba(255,255,255,.65);
+line-height:1.9;
+}
+
+.policy{
+color:#ff7c7c;
+}
+
+/* FOOTER */
+footer{
+padding:70px 0;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.footer-logo{
+font-size:70px;
+text-transform:uppercase;
+text-shadow:0 0 20px rgba(0,217,255,.25);
+}
+
+.footer-grid p{
+color:rgba(255,255,255,.55);
+line-height:1.9;
+margin-top:20px;
+}
+
+.socials{
+display:flex;
+gap:20px;
+margin-top:25px;
+flex-wrap:wrap;
+}
+
+.socials a{
+transition:.3s;
+}
+
+.socials a:hover{
+color:#00d9ff;
+}
+
+/* FLOATING */
+.floating-book{
+position:fixed;
+bottom:25px;
+right:25px;
+z-index:999;
+padding:18px 28px;
+border-radius:100px;
+background:#00d9ff;
+color:black;
+font-weight:bold;
+box-shadow:0 0 30px rgba(0,217,255,.4);
+animation:pulse 2s infinite;
+}
+
+@media(max-width:900px){
+.gallery{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:650px){
+.gallery{
+grid-template-columns:1fr;
+}
+
+.big{
+grid-column:span 1;
+grid-row:span 1;
+}
+
+.reservation-box{
+padding:40px 30px;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container hero-content">
+
+<small>Where Luxury Food Meets Electric Nightlife</small>
+
+<h1>QOYA</h1>
+
+<p>
+An immersive luxury nightlife destination in Cairo blending premium dining,
+live entertainment, superstar performances, exotic cocktails, and unforgettable energy.
+</p>
+
+<div class="hero-buttons">
+<a href="#reservation" class="btn btn-neon">Book Your Table</a>
+<a href="#events" class="btn btn-outline">Upcoming Events</a>
+</div>
+
+</div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+<div class="container">
+
+<div class="section-head">
+<div>
+<span>Live Lineup & Events</span>
+<h2>Unveiling the Night</h2>
+</div>
+
+<p>
+Discover Cairo’s most electrifying nights featuring live performers,
+exclusive themes, premium vibes, and unforgettable stage experiences.
+</p>
+</div>
+
+<div class="event-grid">
+
+<div class="event-card">
+<div class="event-image">
+<img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200&auto=format&fit=crop">
+<div class="event-overlay"></div>
+</div>
+
+<div class="event-content">
+<div class="event-date">Friday • Vintage Night</div>
+<h3>Hatem Elmsry</h3>
+<p>Live oriental performance with luxury dining and immersive nightlife atmosphere.</p>
+<a href="https://wa.me/201000000000" class="event-btn">Book For This Night</a>
+</div>
+</div>
+
+<div class="event-card">
+<div class="event-image">
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop">
+<div class="event-overlay"></div>
+</div>
+
+<div class="event-content">
+<div class="event-date">Saturday • Black Out</div>
+<h3>Micaela Live</h3>
+<p>Dark neon visuals, elite crowd vibes, and exclusive lounge atmosphere.</p>
+<a href="https://wa.me/201000000000" class="event-btn">Book For This Night</a>
+</div>
+</div>
+
+<div class="event-card">
+<div class="event-image">
+<img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=1200&auto=format&fit=crop">
+<div class="event-overlay"></div>
+</div>
+
+<div class="event-content">
+<div class="event-date">Halloween Special</div>
+<h3>Joumana Show</h3>
+<p>An immersive theatrical nightlife experience with premium cocktails and live acts.</p>
+<a href="https://wa.me/201000000000" class="event-btn">Book For This Night</a>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section">
+<div class="container">
+
+<div class="section-head">
+<div>
+<span>Premium Food & Lounge Drinks</span>
+<h2>Luxury served after dark</h2>
+</div>
+
+<p>
+Signature cocktails, exotic beverages, premium cuisine, and immersive presentation crafted for unforgettable nights.
+</p>
+</div>
+
+<div class="menu-grid">
+
+<div class="menu-card">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1200&auto=format&fit=crop">
+</div>
+<div class="menu-content">
+<div class="menu-tag">Signature Cocktail</div>
+<h3>Crimson Eclipse</h3>
+<p>Exotic crimson blend with smoked citrus and glowing nightlife presentation.</p>
+</div>
+</div>
+
+<div class="menu-card">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=1200&auto=format&fit=crop">
+</div>
+<div class="menu-content">
+<div class="menu-tag">Luxury Dining</div>
+<h3>Qoya Premium Bites</h3>
+<p>Elevated fusion dishes crafted to complement the elite nightlife experience.</p>
+</div>
+</div>
+
+<div class="menu-card">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1200&auto=format&fit=crop">
+</div>
+<div class="menu-content">
+<div class="menu-tag">Neon Lounge Drink</div>
+<h3>Electric Bloom</h3>
+<p>Refreshing neon-inspired signature cocktail glowing beneath stage lights.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+<div class="container">
+
+<div class="reservation-box">
+<h2>VIP & Table Reservations</h2>
+
+<p>
+Reserve your premium QOYA experience directly through WhatsApp.
+Bookings automatically include your name, number of guests, preferred date,
+and seating category including Lounge, High-Table, or VIP Area.
+</p>
+
+<a href="https://wa.me/201000000000?text=Hello%20QOYA%2C%20I%20want%20to%20book.%0A%0AName%3A%0ANumber%20of%20Guests%3A%0ADate%3A%0ACategory%3A%20VIP%20/%20Lounge%20/%20High-Table" class="reserve-btn">
+Reserve via WhatsApp ↗
+</a>
+
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+<section>
+<div class="container">
+
+<div class="section-head">
+<div>
+<span>The Experience Gallery</span>
+<h2>The social vibe everyone talks about</h2>
+</div>
+
+<p>
+Luxury interiors, glowing neon signs, elite crowd energy, premium seating,
+and unforgettable nightlife moments.
+</p>
+</div>
+
+<div class="gallery">
+
+<div class="gallery-item big">
+<img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="gallery-item big">
+<img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- LOCATION -->
+<section>
+<div class="container">
+
+<div class="section-head">
+<div>
+<span>Location & Policies</span>
+<h2>Luxury destination in Cairo</h2>
+</div>
+</div>
+
+<div class="location-grid">
+
+<div class="location-card">
+<h3>Location</h3>
+<p>
+9 El-Moustashar Mohammed Fahmy El-Sayed,<br>
+Qasr Ad Dobarah, Qasr El Nile, Cairo.
+</p>
+</div>
+
+<div class="location-card">
+<h3>Dress Code</h3>
+<p>
+Elegant nightlife attire required.
+Smart casual & premium evening wear preferred.
+</p>
+</div>
+
+<div class="location-card">
+<h3>Policies</h3>
+<p class="policy">
+21+ Strictly • Reservations Recommended • VIP Priority Access
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container footer-grid">
+
+<div>
+<h2 class="footer-logo">QOYA</h2>
+<p>
+Exclusive nightlife, luxury dining, live performances,
+and unforgettable energy in the heart of Cairo.
+</p>
+</div>
+
+<div>
+<h3>Socials</h3>
+<div class="socials">
+<a href="#">Instagram</a>
+<a href="#">TikTok</a>
+<a href="#">WhatsApp</a>
+</div>
+</div>
+
+<div>
+<h3>Opening Hours</h3>
+<p>
+Daily From 7 PM Until Late.
+</p>
+</div>
+
+</div>
+</footer>
+
+<!-- FLOATING BUTTON -->
+<a href="https://wa.me/201000000000" class="floating-book">
+Book Your Table ↗
+</a>
+
+</body>
+</html>
